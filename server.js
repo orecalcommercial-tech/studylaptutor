@@ -29,7 +29,8 @@ function getClient() {
   if (!HF_TOKEN) throw new Error("HF_TOKEN is not set on the server.");
   if (!clientPromise) {
     clientPromise = Client.connect(SPACE_ID, {
-      hf_token: HF_TOKEN, // note: the option is hf_token, not token
+      token: HF_TOKEN,    // newer @gradio/client versions
+      hf_token: HF_TOKEN, // older versions (the unused one is ignored)
       status_callback: (s) => {
         const st = s?.status;
         if (st === "sleeping") console.log(`[HF] ${SPACE_ID} is sleeping, waking up...`);
